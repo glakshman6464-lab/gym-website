@@ -429,16 +429,15 @@
     }
 
     function validateEmail() {
-      const value = emailInput.value.trim();
-      const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
-      if (!regex.test(value)) {
-        showError(emailInput, "emailError", "Enter a valid email address.");
-        return false;
-      }
-      showError(emailInput, "emailError", "");
-      return true;
-    }
-
+  const value = emailInput.value.trim();
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!regex.test(value)) {
+    showError(emailInput, "emailError", "Enter a valid email address.");
+    return false;
+  }
+  showError(emailInput, "emailError", "");
+  return true;
+}
     function validatePhone() {
       const value = phoneInput.value.trim();
       const regex = /^[0-9]{10}$/;
@@ -480,3 +479,4 @@
   </script>
 </body>
 </html>
+
