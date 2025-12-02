@@ -5,80 +5,478 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FitLife Gym</title>
   <style>
-    body { font-family: Arial, sans-serif; margin:0; padding:0; background: #f4f4f4;}
-    header { background: #222; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;}
-    nav a { color: white; margin: 0 10px; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .hero { background: url('https://images.unsplash.com/photo-1554284126-4c274a3f4899?auto=format&fit=crop&w=1400&q=80') no-repeat center center; background-size: cover; height: 400px; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-shadow: 1px 1px 4px black;}
-    section { max-width: 900px; margin: 40px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px #ccc;}
-    h2 { text-align: center; color: #333;}
-    .services, .trainers { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px;}
-    .service, .trainer { flex: 1 1 250px; background: #eee; padding: 15px; border-radius: 6px; text-align: center;}
-    form { max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; }
-    input, textarea { margin: 10px 0; padding: 10px; border-radius: 4px; border: 1px solid #aaa; }
-    button { padding: 10px; background: #222; color: white; border: none; border-radius: 4px; cursor: pointer;}
-    button:hover { background: #555;}
-    footer { background: #222; color: white; text-align: center; padding: 10px;}
-    .social-icons a { color: white; margin: 0 8px; text-decoration: none; font-size: 20px;}
+    html {
+      scroll-behavior: smooth;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+      color: #222;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #111;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    nav a:hover,
+    nav a.active {
+      text-decoration: underline;
+      color: #f5a623;
+    }
+    .hero {
+      margin-top: 60px;
+      background: url('https://images.unsplash.com/photo-1554284126-4c274a3f4899?auto=format&fit=crop&w=1400&q=80')
+        no-repeat center center;
+      background-size: cover;
+      height: 400px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-shadow: 1px 1px 4px black;
+      text-align: center;
+      padding: 0 10px;
+    }
+    .hero h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .hero .cta-btn {
+      padding: 10px 20px;
+      background: #f5a623;
+      border: none;
+      border-radius: 4px;
+      color: #111;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .hero .cta-btn:hover {
+      background: #ffbf47;
+    }
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-top: 0;
+    }
+    .services,
+    .trainers {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .service,
+    .trainer {
+      flex: 1 1 250px;
+      background: #eee;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .service h3,
+    .trainer h3 {
+      margin-top: 0;
+      color: #111;
+    }
+    .highlight {
+      color: #f5a623;
+      font-weight: bold;
+    }
+    .membership-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    .membership-table th,
+    .membership-table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    .membership-table th {
+      background: #111;
+      color: #fff;
+    }
+    form {
+      max-width: 450px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    input,
+    textarea {
+      margin-top: 5px;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #aaa;
+      font-size: 14px;
+    }
+    input:invalid,
+    textarea:invalid {
+      border-color: #e74c3c;
+    }
+    input:valid,
+    textarea:valid {
+      border-color: #2ecc71;
+    }
+    .error {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 2px;
+      min-height: 14px;
+    }
+    .success-message {
+      margin-top: 15px;
+      color: #2ecc71;
+      text-align: center;
+      display: none;
+    }
+    button[type="submit"] {
+      margin-top: 15px;
+      padding: 10px;
+      background: #111;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    button[type="submit"]:hover {
+      background: #333;
+    }
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 40px;
+    }
+    .social-icons a {
+      color: white;
+      margin: 0 8px;
+      text-decoration: none;
+      font-size: 18px;
+    }
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        margin-top: 5px;
+      }
+      .hero {
+        height: 320px;
+      }
+      .hero h2 {
+        font-size: 24px;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
     <div><h1>FitLife Gym</h1></div>
     <nav>
-      <a href="#hero">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Programs</a>
-      <a href="#trainers">Trainers</a>
-      <a href="#contact">Contact</a>
+      <a href="#hero" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Programs</a>
+      <a href="#membership" class="nav-link">Membership</a>
+      <a href="#trainers" class="nav-link">Trainers</a>
+      <a href="#contact" class="nav-link">Contact</a>
     </nav>
   </header>
 
   <section class="hero" id="hero">
-    <h2>Welcome to FitLife Gym</h2>
-    <p>Transform Your Body, Transform Your Life</p>
+    <h2>Welcome to <span class="highlight">FitLife Gym</span></h2>
+    <p>Transform your body with our certified trainers and modern equipment.</p>
+    <button class="cta-btn" onclick="document.getElementById('membership').scrollIntoView({behavior:'smooth'});">
+      View Membership Plans
+    </button>
   </section>
 
   <section id="about">
     <h2>About Us</h2>
-    <p>FitLife Gym offers state-of-the-art fitness equipment, professional trainers, and a motivating environment to help you achieve your fitness goals.</p>
+    <p>
+      FitLife Gym in Kovvuru offers strength training, cardio, functional workouts, and
+      nutrition guidance in a clean, air‑conditioned facility.
+    </p>
+    <p>
+      Open <span class="highlight">5 AM – 10 PM</span> with separate batches for beginners, intermediate, and advanced members.
+    </p>
   </section>
 
   <section id="services">
     <h2>Our Programs</h2>
     <div class="services">
-      <div class="service"><h3>Weight Training</h3><p>Build muscle strength and endurance with our guided weight training sessions.</p></div>
-      <div class="service"><h3>Yoga & Flexibility</h3><p>Increase flexibility and de-stress with our expert-led yoga classes.</p></div>
-      <div class="service"><h3>Cardio Fitness</h3><p>Boost your heart health with personalized cardio workouts and group classes.</p></div>
+      <div class="service">
+        <h3>Weight Training</h3>
+        <p>Personalized strength programs for muscle gain and conditioning.</p>
+      </div>
+      <div class="service">
+        <h3>Fat Loss & Cardio</h3>
+        <p>HIIT, treadmill, cycling, and group cardio sessions for fast fat loss.</p>
+      </div>
+      <div class="service">
+        <h3>Yoga & Mobility</h3>
+        <p>Improve flexibility, posture, and recovery with guided yoga sessions.</p>
+      </div>
     </div>
+  </section>
+
+  <section id="membership">
+    <h2>Membership Plans</h2>
+    <p style="text-align:center;">Choose a plan that fits your fitness journey.</p>
+    <table class="membership-table">
+      <tr>
+        <th>Plan</th>
+        <th>Duration</th>
+        <th>Approx. Price</th>
+        <th>Includes</th>
+      </tr>
+      <tr>
+        <td>Basic</td>
+        <td>1 Month</td>
+        <td>₹1,500</td>
+        <td>Gym access, locker</td>
+      </tr>
+      <tr>
+        <td>Standard</td>
+        <td>3 Months</td>
+        <td>₹4,000</td>
+        <td>Gym access, trainer support</td>
+      </tr>
+      <tr>
+        <td>Premium</td>
+        <td>6 Months</td>
+        <td>₹7,500</td>
+        <td>Gym + cardio + yoga + diet chart</td>
+      </tr>
+    </table>
   </section>
 
   <section id="trainers">
     <h2>Meet Our Trainers</h2>
     <div class="trainers">
-      <div class="trainer"><h3>John Smith</h3><p>Weightlifting Expert with 10 years experience.</p></div>
-      <div class="trainer"><h3>Sarah Lee</h3><p>Certified Yoga Instructor and wellness coach.</p></div>
-      <div class="trainer"><h3>Mike Johnson</h3><p>Cardio Specialist and personal trainer.</p></div>
+      <div class="trainer">
+        <h3>Ajay Kumar</h3>
+        <p>Certified strength coach with 8+ years experience in bodybuilding.</p>
+      </div>
+      <div class="trainer">
+        <h3>Priya Sharma</h3>
+        <p>Yoga and mobility specialist focusing on posture correction.</p>
+      </div>
+      <div class="trainer">
+        <h3>Rahul Verma</h3>
+        <p>Fat loss coach with customized HIIT and cardio plans.</p>
+      </div>
     </div>
   </section>
 
   <section id="contact">
-    <h2>Contact Us</h2>
-    <form>
-      <input type="text" placeholder="Your Name" required />
-      <input type="email" placeholder="Your Email" required />
-      <textarea rows="4" placeholder="Your Message" required></textarea>
-      <button type="submit">Send Message</button>
+    <h2>Book a Free Trial</h2>
+    <p style="text-align:center;">Fill the form and our team will call you back to confirm your slot.</p>
+    <form id="contactForm" novalidate>
+      <label for="name">Full Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        required
+        minlength="3"
+        maxlength="40"
+        placeholder="Enter your full name"
+      />
+      <div id="nameError" class="error"></div>
+
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        placeholder="you@example.com"
+      />
+      <div id="emailError" class="error"></div>
+
+      <label for="phone">Mobile Number</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        required
+        pattern="[0-9]{10}"
+        placeholder="10-digit mobile number"
+      />
+      <div id="phoneError" class="error"></div>
+
+      <label for="message">Fitness Goal</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="4"
+        required
+        minlength="10"
+        maxlength="200"
+        placeholder="Describe your goal (fat loss, muscle gain, general fitness)..."
+      ></textarea>
+      <div id="messageError" class="error"></div>
+
+      <button type="submit">Submit Request</button>
+      <div id="successMessage" class="success-message">
+        Thank you! Your request has been submitted. Our team will contact you shortly.
+      </div>
     </form>
   </section>
 
   <footer>
-    <p>© 2025 FitLife Gym. All rights reserved.</p>
+    <p>© 2025 FitLife Gym, Kovvuru. All rights reserved.</p>
+    <p>Call: +91-9876543210 · Location: Near Main Road, Kovvuru</p>
     <div class="social-icons">
-      <a href="#" title="Facebook">&#x1F426;</a>
-      <a href="#" title="Twitter">&#x1F426;</a>
-      <a href="#" title="Instagram">&#x1F426;</a>
+      <a href="#" title="Facebook">Fb</a>
+      <a href="#" title="Instagram">Ig</a>
+      <a href="#" title="YouTube">Yt</a>
     </div>
   </footer>
+
+  <script>
+    // highlight active nav link on scroll
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+      let currentId = "";
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 80 && rect.bottom >= 80) {
+          currentId = section.id;
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + currentId) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    // form validation
+    const form = document.getElementById("contactForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const messageInput = document.getElementById("message");
+    const successMessage = document.getElementById("successMessage");
+
+    function showError(input, errorId, message) {
+      const errorDiv = document.getElementById(errorId);
+      errorDiv.textContent = message || "";
+    }
+
+    function validateName() {
+      const value = nameInput.value.trim();
+      if (value.length < 3) {
+        showError(nameInput, "nameError", "Name must be at least 3 characters.");
+        return false;
+      }
+      showError(nameInput, "nameError", "");
+      return true;
+    }
+
+    function validateEmail() {
+      const value = emailInput.value.trim();
+      const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      if (!regex.test(value)) {
+        showError(emailInput, "emailError", "Enter a valid email address.");
+        return false;
+      }
+      showError(emailInput, "emailError", "");
+      return true;
+    }
+
+    function validatePhone() {
+      const value = phoneInput.value.trim();
+      const regex = /^[0-9]{10}$/;
+      if (!regex.test(value)) {
+        showError(phoneInput, "phoneError", "Enter a valid 10-digit mobile number.");
+        return false;
+      }
+      showError(phoneInput, "phoneError", "");
+      return true;
+    }
+
+    function validateMessage() {
+      const value = messageInput.value.trim();
+      if (value.length < 10) {
+        showError(messageInput, "messageError", "Message should be at least 10 characters.");
+        return false;
+      }
+      showError(messageInput, "messageError", "");
+      return true;
+    }
+
+    nameInput.addEventListener("input", validateName);
+    emailInput.addEventListener("input", validateEmail);
+    phoneInput.addEventListener("input", validatePhone);
+    messageInput.addEventListener("input", validateMessage);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const isValid =
+        validateName() && validateEmail() && validatePhone() && validateMessage();
+      if (isValid) {
+        form.reset();
+        successMessage.style.display = "block";
+        setTimeout(() => {
+          successMessage.style.display = "none";
+        }, 4000);
+      }
+    });
+  </script>
 </body>
 </html>
